@@ -6,7 +6,7 @@
     <!-- For Outlook rendering -->
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
 
-    <title>Amsive</title>
+    <title>Responsive HTML Email Portfolio | Brandon Peay</title>
 
     <style type="text/css">
       @media screen and (max-width:600px){
@@ -47,6 +47,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0; padding:0; font-family: 'Open Sans', Arial; background-color:#ffffff;">
+  <!-- Start Ampscript -->
+  <strong>This email showcases SFMC development using AMPscript personalization, lookup-driven content, and a responsive email layout.</strong><br><br>
+  %%[var @FirstName, @State, @Disclaimer, @EmailVersionID
+
+  set @FirstName = AttributeValue("MEMBER_FIRST_NAME")
+  set @State = AttributeValue("STATE")
+  set @Disclaimer = Lookup("Content_Matrix", "DISCLAIMER", "STATE", @State)
+  set @EmailVersionID = Lookup("Content_Matrix", "EMAIL_VERSION_ID", "STATE", @State)
+
+  IF EMPTY(@FirstName) THEN
+    set @FirstName = "Customer"
+  ELSE
+    set @FirstName = ProperCase(@FirstName)
+  ENDIF
+
+  IF EMPTY(@Disclaimer) THEN
+    set @Disclaimer = "Default Disclaimer"
+  ENDIF
+
+  IF EMPTY(@EmailVersionID) THEN
+    set @EmailVersionID = "Default Version"
+  ENDIF
+
+  ]%%
+<!-- End Ampscript -->
+
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
     <tr>
         <td valign="top" align="center">
@@ -79,21 +105,27 @@
                   <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="width:100%;">
                     <tr>
                       <td valign="top" align="left" style="padding: 25px;">
-                        <div style="font-family:'Open Sans', Arial; margin: 0px;  font-size:34px; font-weight: bold; line-height: 40px;">Lorem Ipsum Dolor Sit Amet</div>   
+                        <div style="font-family:'Open Sans', Arial; margin: 0px;  font-size:34px; font-weight: bold; line-height: 40px;">Responsive HTML Email</div>   
                                              
                         <!-- Start Dynamic Greeting -->
-                        <div style="font-family:'Open Sans', Arial; margin: 20px 0px;  font-size:14px; font-weight: normal; line-height: 20px;">Dear FirstName,<br><br>
+                        <div style="font-family:'Open Sans', Arial; margin: 20px 0px;  font-size:14px; font-weight: normal; line-height: 20px;">Dear %%=v(@FirstName)=%%,<br><br>
                         <!-- End Dynamic Greeting -->
 
-                        Lorem ipsum dolor sit amet consectetur. Lectus duis donec cursus et nec sagittis. Ornare turpis massa mi tristique suscipit arcu magna duis. Dictum quisque et elementum senectus lectus mattis. Pretium amet pellentesque volutpat non sem sit ut in. Leo ornare egestas accumsan nunc. Lorem ipsum dolor sit amet consectetur.
+                        This portfolio sample demonstrates email development using the following:
                         </div>
                         <!-- Start Dynamic Bulleted List -->
                         
                         <ul style="font-family:'Open Sans', Arial; margin: 20px 0px;  font-size:14px; font-weight: normal; line-height: 20px;">
-                          <li>Lorem ipsum dolor sit amet consectetur</li>
-                          <li>Lorem ipsum dolor sit amet consectetur</li>
-                          <li>Lorem ipsum dolor sit amet consectetur</li>
+                          <li>Responsive design</li>
+                          <li>Table-based layout</li>
+                          <li>Inline CSS</li>
+                          <li>VML Outlook buttons</li>
+                          <li>Mobile stacking</li>
+                          <li>Email client compatibility</li>
                         </ul>
+
+                        <div style="font-family:'Open Sans', Arial; margin: 20px 0px;  font-size:14px; font-weight: normal; line-height: 20px;">The branding and content have been intentionally fictionalized for portfolio purposes.
+                        </div>
                         
                         <!-- End Dynamic Bulleted List -->
                         
@@ -252,16 +284,16 @@
                   <!-- Start Footer -->
                   <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="width:100%; background-color:#000000;">
                     <tr>
-                      <td valign="top" align="left" style="padding: 30px; color: #ffffff;">
+                      <td valign="top" align="left" style="padding: 30px; color: #ffffff;">%%[IF NOT EMPTY(@Disclaimer) THEN]%%
 
                         <!-- Start Dynamic Disclaimer -->
-                        <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">Insert Disclaimer
+                        <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">%%=v(@Disclaimer)=%%
                         </div>
                         <!-- End Dynamic Disclaimer -->
                         
                         <!-- Start Spacer -->
                         <div style="height:20px; line-height:20px;">&nbsp;</div>
-                        <!-- End Spacer -->
+                        <!-- End Spacer -->%%[ENDIF]%%
 
                         <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">Have a question? <a href="#" target="_blank" style="color: #ffffff; text-decoration: underline;">We're here to help.</a>
                         </div>
@@ -302,16 +334,16 @@
                         <!-- End Spacer -->
 
                         <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">123 Fake Street, New York, NY 10010
-                        </div>
+                        </div>%%[IF NOT EMPTY(@EmailVersionID) THEN]%%
                         
                         <!-- Start Spacer -->
                         <div style="height:20px; line-height:20px;">&nbsp;</div>
                         <!-- End Spacer -->
 
                         <!-- Start Dynamic Email Version -->
-                        <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">Insert EmailVersion
+                        <div style="font-family:'Open Sans', Arial; font-size:13px; font-weight: normal; line-height: 18px;">%%=v(@EmailVersionID)=%%
                         </div>
-                        <!-- End Dynamic Email Version -->
+                        <!-- End Dynamic Email Version -->%%[ENDIF]%%
 
                       </td>
                     </tr>
